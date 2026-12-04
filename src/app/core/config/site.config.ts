@@ -10,8 +10,10 @@ export const SITE_CONFIG = {
 export const PUBLIC_ROUTES = [
   '/',
   '/product',
+  '/solutions',
   '/how-it-works',
   '/for-restaurants',
+  '/for-online-stores',
   '/trust',
   '/about',
   '/pilot',

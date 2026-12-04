@@ -50,4 +50,11 @@ export class HowItWorksPage {
   ] as const;
   readonly customerBenefits = ['Order naturally in WhatsApp', 'Get clear menu answers and prices', 'Receive a receipt and status updates'];
   readonly restaurantBenefits = ['Keep your menu and availability current', 'Review and accept incoming orders', 'Manage preparation, pickup and delivery'];
+  readonly storeSteps = [
+    { title: 'Shopper asks naturally', description: 'The question can include a product, category, budget or preference.', icon: 'uil uil-comment-alt-question' },
+    { title: 'OrderBridge uses approved read tools', description: 'Catalog, product, availability and policy results come from the commerce backend.', icon: 'uil uil-database' },
+    { title: 'The shopper compares grounded options', description: 'Recommendations and explanations stay tied to returned product evidence.', icon: 'uil uil-balance-scale' },
+    { title: 'Checkout moves to the protected flow', description: 'The storefront backend creates and verifies checkout rather than trusting chat text.', icon: 'uil uil-credit-card' },
+    { title: 'Post-purchase communication continues', description: 'Verified orders can trigger receipts, notifications and review invitations.', icon: 'uil uil-receipt' }
+  ] as const;
 }

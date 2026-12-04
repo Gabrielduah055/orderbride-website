@@ -3,13 +3,13 @@
   <div class="page-container pilot-hero-grid">
     <div class="reveal">
       <p class="eyebrow">Pilot program</p>
-      <h1>Try OrderBridge.<br><span>With your restaurant.</span></h1>
-      <p class="pilot-hero-intro">A guided 14–21 day pilot to test WhatsApp ordering with your menu, your team and real customers. We help you set up, learn what works and review the next steps together.</p>
+      <h1>Try OrderBridge.<br><span>With your workflow.</span></h1>
+      <p class="pilot-hero-intro">A guided pilot or onboarding path for restaurants and online stores. We map your customer channel, agree a focused scope and test the solution with your real operating context.</p>
       <div class="button-row">
         <a routerLink="/pilot" fragment="pilot-apply" queryParamsHandling="preserve" class="button button-primary">Apply for the pilot <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
         <a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-secondary">Book a demo</a>
       </div>
-      <p class="pilot-hero-tag">Built in Ghana for restaurants that already sell through WhatsApp.</p>
+      <p class="pilot-hero-tag">Built in Ghana for businesses selling through WhatsApp and the web.</p>
     </div>
     <figure class="reveal reveal-delay" aria-label="The Chopbox restaurant storefront in Ghana">
       <picture>
@@ -26,15 +26,15 @@
     <article>
       <i class="uil uil-calendar-alt" aria-hidden="true"></i>
       <div>
-        <strong>14–21 days</strong>
-        <span>Setup, live testing and a shared review.</span>
+        <strong>Focused scope</strong>
+        <span>Setup, testing and a shared review.</span>
       </div>
     </article>
     <article>
       <i class="uil uil-users-alt" aria-hidden="true"></i>
       <div>
         <strong>Hands-on support</strong>
-        <span>Menu setup and staff orientation included.</span>
+        <span>Workflow setup and team orientation included.</span>
       </div>
     </article>
     <article>
@@ -52,8 +52,8 @@
   <div class="page-container pilot-eligibility-grid">
     <div>
       <p class="eyebrow">Who the pilot is for</p>
-      <h2>Already taking orders on WhatsApp?</h2>
-      <p>The pilot is for food businesses in Ghana ready to try a more structured ordering flow and share feedback from everyday service.</p>
+      <h2>Already selling through conversation?</h2>
+      <p>The program is for restaurants and online stores ready to test a supported WhatsApp or website workflow and share feedback from real use.</p>
     </div>
     <ul class="pilot-eligibility-list" aria-label="Pilot eligibility criteria">
       @for (criterion of eligibility; track criterion) {
@@ -68,8 +68,8 @@
   <div class="page-container pilot-process-grid">
     <div>
       <p class="eyebrow">How the pilot works</p>
-      <h2>Set up. Test. Review.</h2>
-      <p>We work through three stages over 14–21 days. The schedule is agreed with your team before the pilot starts.</p>
+      <h2>Discover. Set up. Review.</h2>
+      <p>We work through three stages. The scope and schedule are agreed with your team before the pilot starts.</p>
     </div>
     <ol>
       @for (phase of timeline; track phase[0]) {
@@ -112,7 +112,7 @@
     <div>
       <p class="eyebrow">Apply for the pilot</p>
       <h2>Let's find out if it fits.</h2>
-      <p>Tell us a little about your restaurant and what you would like to try with OrderBridge.</p>
+      <p>Tell us what you sell, where customers message you and what you would like to try with OrderBridge.</p>
       <ol class="pilot-next-steps" aria-label="What happens after you apply">
         <li>
           <div>
@@ -123,13 +123,13 @@
         <li>
           <div>
             <strong>A conversation</strong>
-            <p>If there is a fit, we discuss your restaurant, answer questions and agree on timing.</p>
+            <p>If there is a fit, we discuss your workflow, answer questions and agree on timing.</p>
           </div>
         </li>
         <li>
           <div>
             <strong>Setup and go live</strong>
-            <p>We configure your menu and WhatsApp flow together, then support you through live operations.</p>
+            <p>We configure the agreed website or WhatsApp flow, then support you through the test period.</p>
           </div>
         </li>
       </ol>
@@ -144,7 +144,7 @@
         </div>
       } @else {
         <h2>Apply for the pilot</h2>
-        <p id="pilot-form-help">Tell us a little about your food business.</p>
+        <p id="pilot-form-help">Tell us a little about your business and customer channels.</p>
         @if (submissionError) {
           <div class="form-error" role="alert" tabindex="-1">
             <strong>Application not sent.</strong><p>{{ submissionError }}</p>
@@ -168,9 +168,23 @@
                 <option>Food vendor / chop bar</option>
                 <option>Caterer</option>
                 <option>Salad / healthy food brand</option>
-                <option>Other</option>
+                <option>Online store / e-commerce</option>
+                <option>Retail business</option>
+                <option>Other business</option>
               </select>
             </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="channel">Customer channel</label>
+              <select id="channel" name="Customer channel" required>
+                <option value="" selected disabled>Select one</option>
+                <option>WhatsApp</option>
+                <option>Website</option>
+                <option>WhatsApp and website</option>
+              </select>
+            </div>
+            <div class="field"><label for="website">Website <span class="field-optional">(if applicable)</span></label><input id="website" name="Website" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>
           </div>
           <div class="field"><label for="goals">What would you like OrderBridge to help with?</label><textarea id="goals" name="Pilot goals" required maxlength="1000" rows="5"></textarea></div>
           <div class="honeypot" aria-hidden="true"><label for="company-website">Leave this field empty</label><input id="company-website" name="_honey" tabindex="-1" autocomplete="off"></div>
@@ -187,6 +201,6 @@
 <!-- 7. PILOT LIMITATIONS NOTICE -->
 <section class="pilot-notice">
   <div class="page-container">
-    <p><strong>A few things to know.</strong> This is a pilot, so some features may still be refined and you may encounter occasional issues. Not all future features will be available yet. No fee is charged during the pilot period. What happens after the 14–21 days depends on the conversation at the end of the review session.</p>
+    <p><strong>A few things to know.</strong> This is a pilot, so some features may still be refined and you may encounter occasional issues. Not all future features will be available yet. No fee is charged during the agreed pilot period. What happens afterwards depends on the conversation at the final review.</p>
   </div>
 </section>

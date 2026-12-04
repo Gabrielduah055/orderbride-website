@@ -13,7 +13,7 @@ const ts = require('typescript');
   vm.runInNewContext(compiled.outputText, context);
   const { FAQ_GROUPS, filterFaqGroups } = context.exports;
   const entries = FAQ_GROUPS.flatMap(group => group.items);
-  assert.equal(FAQ_GROUPS.length, 6);
+  assert.equal(FAQ_GROUPS.length, 7);
   assert.equal(new Set(entries.map(item => item.id)).size, entries.length);
   assert.equal(filterFaqGroups('  ').flatMap(group => group.items).length, entries.length);
   assert.equal(filterFaqGroups('', 'pilot').length, 1);

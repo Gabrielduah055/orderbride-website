@@ -1,96 +1,57 @@
 <section class="home-hero home-hero-refresh">
   <div class="page-container hero-refresh-grid">
     <div class="hero-refresh-copy reveal">
-      <p class="eyebrow">Restaurant WhatsApp ordering</p>
-      <h1>WhatsApp chats. <span>Confirmed orders.</span></h1>
-      <p class="hero-refresh-intro">OrderBridge turns everyday customer messages into clear orders your restaurant can review and fulfil.</p>
+      <p class="eyebrow">WhatsApp and website commerce</p>
+      <h1>Customer conversations. <span>Clearer commerce.</span></h1>
+      <p class="hero-refresh-intro">OrderBridge helps restaurants and online stores answer questions, guide discovery and move customers toward trusted orders.</p>
       <div class="button-row">
         <a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-primary">Book a demo <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
-        <a routerLink="/how-it-works" class="button button-secondary">See how it works</a>
+        <a routerLink="/solutions" class="button button-secondary">Explore solutions</a>
       </div>
     </div>
 
-    <div class="hero-scene reveal reveal-delay" aria-label="OrderBridge working with a Ghanaian restaurant">
+    <div class="hero-scene reveal reveal-delay" aria-label="OrderBridge working through familiar customer conversations">
       <figure class="hero-restaurant">
         <picture>
           <source media="(max-width: 640px)" srcset="/assets/photography/chopbox-storefront-480.webp">
-          <img src="/assets/photography/chopbox-storefront-736.webp" width="736" height="1308" fetchpriority="high" alt="The Chopbox restaurant storefront in Ghana">
+          <img src="/assets/photography/chopbox-storefront-736.webp" width="736" height="1308" fetchpriority="high" alt="A Ghanaian business serving customers through familiar channels">
         </picture>
       </figure>
       <figure class="hero-phone">
-        <img src="/assets/product/orderbridge-phone-menu.png" width="408" height="612" fetchpriority="high" alt="A WhatsApp conversation showing a restaurant menu with current items and prices">
+        <img src="/assets/product/orderbridge-phone-menu.png" width="408" height="612" fetchpriority="high" alt="A customer receiving grounded business information through OrderBridge on WhatsApp">
       </figure>
+      <aside class="order-result" aria-label="OrderBridge supported channels">
+        <div class="order-result-heading"><span aria-hidden="true"><i class="uil uil-window"></i></span><div><strong>Website + WhatsApp</strong><small>Restaurants and online stores</small></div></div>
+      </aside>
     </div>
   </div>
 </section>
 
 <section class="value-strip" aria-label="OrderBridge benefits">
   <div class="page-container value-strip-grid">
-    <article><i class="uil uil-whatsapp" aria-hidden="true"></i><div><strong>Works with WhatsApp</strong><span>No new customer app.</span></div></article>
-    <article><i class="uil uil-restaurant" aria-hidden="true"></i><div><strong>Built for restaurants</strong><span>Menus, orders and fulfilment.</span></div></article>
-    <article><i class="uil uil-shield-check" aria-hidden="true"></i><div><strong>Clear and controlled</strong><span>Your team makes the decision.</span></div></article>
+    <article><i class="uil uil-comments" aria-hidden="true"></i><div><strong>Works in familiar channels</strong><span>WhatsApp and website conversations.</span></div></article>
+    <article><i class="uil uil-store" aria-hidden="true"></i><div><strong>Two focused solutions</strong><span>Restaurants and online stores.</span></div></article>
+    <article><i class="uil uil-shield-check" aria-hidden="true"></i><div><strong>Clear and controlled</strong><span>Trusted data determines the result.</span></div></article>
   </div>
 </section>
 
 <section class="page-section home-process">
   <div class="page-container">
-    <div class="home-section-heading">
-      <h2>From chat to kitchen, without the chaos.</h2>
-      <p>Customers keep the conversation they know. Your team receives the details it needs.</p>
-    </div>
+    <div class="home-section-heading"><h2>From conversation to the right next step.</h2><p>Customers keep the experience they know. Your business systems and team keep control.</p></div>
     <ol class="home-process-grid">
       @for (step of steps; track step.number) {
-        <li>
-          <span class="process-number">{{ step.number }}</span>
-          <div><h3>{{ step.title }}</h3><p>{{ step.description }}</p></div>
-          @if (!$last) { <i class="uil uil-arrow-right process-arrow" aria-hidden="true"></i> }
-        </li>
+        <li><span class="process-number">{{ step.number }}</span><div><h3>{{ step.title }}</h3><p>{{ step.description }}</p></div>@if (!$last) { <i class="uil uil-arrow-right process-arrow" aria-hidden="true"></i> }</li>
       }
     </ol>
   </div>
 </section>
 
-<section class="page-section home-product-proof">
-  <div class="page-container product-proof-grid">
-    <div class="product-proof-visual reveal">
-      <figure class="product-phone-shot">
-        <img src="/assets/product/orderbridge-phone-menu.png" width="408" height="612" loading="lazy" alt="A phone showing a customer browsing the restaurant menu in WhatsApp">
-      </figure>
-      <aside class="order-result" aria-label="Example structured order">
-        <div class="order-result-heading">
-          <span aria-hidden="true"><i class="uil uil-clipboard-notes"></i></span>
-          <div><strong>Structured order</strong><small>Ready for restaurant review</small></div>
-        </div>
-        <dl>
-          <div><dt>Jollof Rice</dt><dd>GHS 60</dd></div>
-          <div><dt>Chicken</dt><dd>GHS 45</dd></div>
-          <div class="order-result-total"><dt>Total</dt><dd>GHS 105</dd></div>
-        </dl>
-      </aside>
-    </div>
-    <div class="product-proof-copy">
-      <h2>One conversation. Clear restaurant action.</h2>
-      <p>OrderBridge understands the request, structures the order and keeps restaurant staff in control.</p>
-      <ul>
-        @for (item of productHighlights; track item) { <li><i class="uil uil-check" aria-hidden="true"></i>{{ item }}</li> }
-      </ul>
-      <a routerLink="/product" class="button button-primary">Explore the product <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
-    </div>
-  </div>
-</section>
-
 <section class="page-section owner-benefits">
   <div class="page-container owner-benefits-grid">
-    <div class="owner-benefits-heading">
-      <h2>Less noise. More orders.</h2>
-      <p>Practical tools for restaurants that already sell through WhatsApp.</p>
-    </div>
+    <div class="owner-benefits-heading"><p class="eyebrow">OrderBridge solutions</p><h2>Built around how your business sells.</h2><p>Choose the workflow that matches your customers and current operations.</p></div>
     <div class="owner-benefit-list">
-      @for (benefit of ownerBenefits; track benefit.title) {
-        <article>
-          <i [class]="benefit.icon" aria-hidden="true"></i>
-          <div><h3>{{ benefit.title }}</h3><p>{{ benefit.description }}</p></div>
-        </article>
+      @for (benefit of businessBenefits; track benefit.title) {
+        <article><i [class]="benefit.icon" aria-hidden="true"></i><div><h3>{{ benefit.title }}</h3><p>{{ benefit.description }}</p><a [routerLink]="benefit.route" class="text-link">Learn more <span aria-hidden="true">→</span></a></div></article>
       }
     </div>
   </div>
@@ -98,57 +59,37 @@
 
 <section class="restaurant-impact">
   <div class="page-container restaurant-impact-grid">
-    <figure>
-      <picture>
-        <source media="(max-width: 640px)" srcset="/assets/photography/chopbox-storefront-480.webp">
-        <img src="/assets/photography/chopbox-storefront-736.webp" width="736" height="1308" loading="lazy" alt="The Chopbox restaurant storefront in Ghana">
-      </picture>
-    </figure>
-    <div>
-      <span>Built in Ghana</span>
-      <h2>Fits the way restaurants already sell.</h2>
-      <p>Keep your WhatsApp workflow. Add clearer orders, better updates and less manual follow-up.</p>
-      <a routerLink="/for-restaurants" class="button button-light">For restaurant owners <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
+    <figure><picture><source media="(max-width: 640px)" srcset="/assets/photography/chopbox-storefront-480.webp"><img src="/assets/photography/chopbox-storefront-736.webp" width="736" height="1308" loading="lazy" alt="The Chopbox restaurant storefront in Ghana"></picture></figure>
+    <div><span>Restaurant solution</span><h2>Turn WhatsApp chats into orders your team can review.</h2><p>Keep menu questions, quantities, fulfilment details, acceptance and customer updates connected.</p><a routerLink="/for-restaurants" class="button button-light">For restaurants <i class="uil uil-arrow-right" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="page-section home-product-proof">
+  <div class="page-container product-proof-grid">
+    <div class="product-proof-visual reveal">
+      <figure class="product-phone-shot"><img src="/assets/product/orderbridge-phone-menu.png" width="408" height="612" loading="lazy" alt="An OrderBridge conversation using saved business information"></figure>
+      <aside class="order-result" aria-label="Example online-store capabilities"><div class="order-result-heading"><span aria-hidden="true"><i class="uil uil-shopping-bag"></i></span><div><strong>Online-store assistance</strong><small>Catalog · availability · policies</small></div></div><dl><div><dt>Website chat</dt><dd>Ready</dd></div><div><dt>WhatsApp commerce</dt><dd>Optional</dd></div><div class="order-result-total"><dt>Checkout</dt><dd>Controlled</dd></div></dl></aside>
     </div>
+    <div class="product-proof-copy"><p class="eyebrow">Online-store solution</p><h2>Help shoppers discover products without guessing.</h2><p>Use connected catalog, availability and policy data on your website, with optional WhatsApp cart and checkout workflows when enabled.</p><ul><li><i class="uil uil-check" aria-hidden="true"></i>Grounded product search and comparison</li><li><i class="uil uil-check" aria-hidden="true"></i>Website shopping assistance</li><li><i class="uil uil-check" aria-hidden="true"></i>Protected checkout and payment verification</li></ul><a routerLink="/for-online-stores" class="button button-primary">For online stores <i class="uil uil-arrow-right" aria-hidden="true"></i></a></div>
   </div>
 </section>
 
 <section class="home-trust">
   <div class="page-container home-trust-grid">
-    <div class="home-trust-heading"><h2>Your menu. Your rules.</h2><p>AI helps with the conversation. Trusted restaurant data controls the outcome.</p></div>
-    @for (item of trustPoints; track item.title) {
-      <article><i [class]="item.icon" aria-hidden="true"></i><div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div></article>
-    }
+    <div class="home-trust-heading"><h2>Your data. Your rules.</h2><p>AI helps with the conversation. Trusted business records control the outcome.</p></div>
+    @for (item of trustPoints; track item.title) { <article><i [class]="item.icon" aria-hidden="true"></i><div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div></article> }
   </div>
 </section>
 
 <section class="page-section faq-preview">
   <div class="page-container faq-preview-grid">
-    <div>
-      <p class="eyebrow">Frequently asked questions</p>
-      <h2>Quick answers for restaurant owners.</h2>
-      <a routerLink="/faq" class="text-link">View all FAQs <span aria-hidden="true">→</span></a>
-    </div>
+    <div><p class="eyebrow">Frequently asked questions</p><h2>Quick answers for both solutions.</h2><a routerLink="/faq" class="text-link">View all FAQs <span aria-hidden="true">→</span></a></div>
     <div class="faq-list faq-preview-list">
       @for (item of faqHighlights; track item.question; let index = $index) {
-        <article class="faq-preview-item" [class.is-open]="openFaqIndex === index">
-          <h3>
-            <button type="button" class="faq-question" [attr.aria-expanded]="openFaqIndex === index" [attr.aria-controls]="'home-faq-answer-' + index" (click)="toggleFaq(index)">
-              <span>{{ item.question }}</span><span class="faq-toggle" aria-hidden="true">+</span>
-            </button>
-          </h3>
-          <div class="faq-answer" [id]="'home-faq-answer-' + index" [attr.aria-hidden]="openFaqIndex !== index">
-            <div><p>{{ item.answer }}</p></div>
-          </div>
-        </article>
+        <article class="faq-preview-item" [class.is-open]="openFaqIndex === index"><h3><button type="button" class="faq-question" [attr.aria-expanded]="openFaqIndex === index" [attr.aria-controls]="'home-faq-answer-' + index" (click)="toggleFaq(index)"><span>{{ item.question }}</span><span class="faq-toggle" aria-hidden="true">+</span></button></h3><div class="faq-answer" [id]="'home-faq-answer-' + index" [attr.aria-hidden]="openFaqIndex !== index"><div><p>{{ item.answer }}</p></div></div></article>
       }
     </div>
   </div>
 </section>
 
-<section class="final-cta final-cta-refresh">
-  <div class="page-container final-cta-inner">
-    <div><h2>Ready to turn chats into orders?</h2><p>See OrderBridge working with your restaurant workflow.</p></div>
-    <a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-light">Book a demo <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
-  </div>
-</section>
+<section class="final-cta final-cta-refresh"><div class="page-container final-cta-inner"><div><h2>Ready to connect conversations to commerce?</h2><p>See the solution that fits your restaurant or online store.</p></div><a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-light">Book a demo <i class="uil uil-arrow-right" aria-hidden="true"></i></a></div></section>

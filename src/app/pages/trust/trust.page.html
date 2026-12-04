@@ -3,24 +3,28 @@
   <div class="page-container trust-hero-grid">
     <div class="trust-hero-copy reveal">
       <p class="eyebrow">Trust</p>
-      <h1>Clear details.<br><span>Your team in control.</span></h1>
-      <p class="trust-hero-intro">Answers from your menu. Orders reviewed by your team. OrderBridge connects the conversation to a clear record, with access based on each person's role.</p>
+      <h1>Helpful answers.<br><span>Clear authority.</span></h1>
+      <p class="trust-hero-intro">OrderBridge connects conversations to approved business data while roles, channel capabilities, people and protected backends control what can actually happen.</p>
       <div class="button-row">
         <a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-primary">Book a demo <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
         <a routerLink="/how-it-works" class="button button-secondary">See how it works</a>
       </div>
     </div>
 
-    <div class="trust-phone-scene reveal reveal-delay">
-      <figure class="trust-phone">
-        <img
-          src="/assets/product/orderbridge-phone-menu.png"
-          width="408"
-          height="612"
-          fetchpriority="high"
-          alt="A WhatsApp conversation showing a restaurant menu with current items and prices"
-        >
-      </figure>
+    <div class="trust-platform-scene reveal reveal-delay" aria-label="OrderBridge communication context flow">
+      <div class="trust-scene-heading"><span>Communication context</span><strong>Every conversation carries trusted boundaries.</strong></div>
+      <div class="trust-channels" aria-label="Customer channels">
+        <span><i class="uil uil-whatsapp" aria-hidden="true"></i> WhatsApp</span>
+        <span><i class="uil uil-window" aria-hidden="true"></i> Website</span>
+      </div>
+      <div class="trust-connector" aria-hidden="true"><span></span></div>
+      <div class="trust-core"><span aria-hidden="true">OB</span><div><strong>OrderBridge</strong><small>Business · channel · identity · role · capabilities</small></div></div>
+      <div class="trust-connector" aria-hidden="true"><span></span></div>
+      <div class="trust-authorities">
+        <div><i class="uil uil-users-alt" aria-hidden="true"></i><span><strong>Business team</strong><small>Authorised decisions</small></span></div>
+        <div><i class="uil uil-database" aria-hidden="true"></i><span><strong>Connected systems</strong><small>Authoritative state</small></span></div>
+      </div>
+      <p>OrderBridge communicates the result. It does not replace the authority behind it.</p>
     </div>
   </div>
 </section>
@@ -29,24 +33,24 @@
 <section class="value-strip" aria-label="Trust highlights">
   <div class="page-container value-strip-grid">
     <article>
-      <i class="uil uil-book-open" aria-hidden="true"></i>
+      <i class="uil uil-database" aria-hidden="true"></i>
       <div>
-        <strong>Menu-grounded answers</strong>
-        <span>Prices and items from your saved menu.</span>
+        <strong>Business-grounded answers</strong>
+        <span>Facts from approved menus, catalogs and policies.</span>
       </div>
     </article>
     <article>
       <i class="uil uil-clipboard-notes" aria-hidden="true"></i>
       <div>
-        <strong>Restaurant approval</strong>
-        <span>Your team reviews orders before acceptance.</span>
+        <strong>Explicit confirmation</strong>
+        <span>Staff or protected backends establish real state.</span>
       </div>
     </article>
     <article>
       <i class="uil uil-user-check" aria-hidden="true"></i>
       <div>
-        <strong>Role-based access</strong>
-        <span>Customer, manager and owner tools stay separate.</span>
+        <strong>Context-aware access</strong>
+        <span>Business, channel, role and capabilities stay scoped.</span>
       </div>
     </article>
   </div>
@@ -76,11 +80,11 @@
 <section class="page-section role-section">
   <div class="page-container role-grid">
     <div>
-      <p class="eyebrow">Owner and manager permissions</p>
-      <h2>The right tools for each role.</h2>
-      <p>Customer, manager and owner access is checked against registered roles. Asking for a staff action in a chat does not grant permission to use it.</p>
+      <p class="eyebrow">Permissions by context</p>
+      <h2>The right tools for each interaction.</h2>
+      <p>Access is checked against trusted business, channel, identity, role and capability settings. Asking for a protected action in a chat does not grant permission to use it.</p>
     </div>
-    <div class="role-table" role="table" aria-label="OrderBridge role permissions">
+    <div class="role-table" role="table" aria-label="OrderBridge communication and authority boundaries">
       @for (role of roles; track role.label) {
         <div role="row">
           <strong role="rowheader">{{ role.label }}</strong>
@@ -91,18 +95,18 @@
   </div>
 </section>
 
-<!-- 5. CONSENT & ORDER RECORDS -->
+<!-- 5. COMMUNICATION BOUNDARIES -->
 <section class="consent-section">
   <div class="page-container consent-grid">
     <div>
-      <p class="eyebrow">Consent-aware outreach</p>
-      <h2>Follow up with permission.</h2>
-      <p>On supported plans, customer outreach checks consent and opt-out status before sending. Ordering from your restaurant is not a blanket invitation to receive promotions.</p>
+      <p class="eyebrow">Communication boundaries</p>
+      <h2>Send the right message for the right reason.</h2>
+      <p>Customer support, transaction updates and promotional outreach are different communication purposes. OrderBridge keeps the applicable channel, consent and opt-out context attached to the workflow.</p>
     </div>
     <div class="consent-note">
       <i class="uil uil-comment-check" aria-hidden="true"></i>
-      <div><h3>Order updates and promotions are different.</h3>
-      <p>Keep customers informed about their order. Treat promotional follow-up as a separate, consent-aware action.</p></div>
+      <div><h3>A transaction is not blanket marketing permission.</h3>
+      <p>Keep customers informed about the service they requested. Treat promotional communication as a separate, consent-aware action.</p></div>
     </div>
   </div>
 </section>
@@ -152,7 +156,7 @@
   <div class="page-container final-cta-inner">
     <div>
       <h2>See the controls in action.</h2>
-      <p>Walk through order review, receipts and team access in a demo.</p>
+      <p>Walk through grounded answers, permissions and controlled outcomes in a demo.</p>
     </div>
     <a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-light">Book a demo <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
   </div>

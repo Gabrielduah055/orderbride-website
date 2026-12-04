@@ -2,11 +2,11 @@
   <div class="page-container how-hero-grid">
     <div class="how-hero-copy reveal">
       <p class="eyebrow">How it works</p>
-      <h1>From first message<br>to fulfilled order.</h1>
-      <p>Turn WhatsApp conversations into clear orders, with your restaurant in control at every step.</p>
+      <h1>From first question<br>to a trusted next step.</h1>
+      <p>OrderBridge uses the right data and tools for each business, whether the conversation starts in WhatsApp or on a website.</p>
       <div class="button-row">
         <a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-primary">Book a demo <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
-        <a routerLink="/how-it-works" fragment="order-journey" queryParamsHandling="preserve" class="button button-secondary">Follow the journey <i class="uil uil-arrow-down" aria-hidden="true"></i></a>
+        <a routerLink="/how-it-works" fragment="restaurant-journey" queryParamsHandling="preserve" class="button button-secondary">Follow the journeys <i class="uil uil-arrow-down" aria-hidden="true"></i></a>
       </div>
     </div>
     <figure class="how-phone reveal">
@@ -17,17 +17,17 @@
 
 <section class="value-strip" aria-label="OrderBridge benefits">
   <div class="page-container value-strip-grid">
-    <article><i class="uil uil-whatsapp" aria-hidden="true"></i><div><strong>Works with WhatsApp</strong><span>No new customer app.</span></div></article>
-    <article><i class="uil uil-restaurant" aria-hidden="true"></i><div><strong>Built for restaurants</strong><span>Menus, orders and fulfilment.</span></div></article>
-    <article><i class="uil uil-shield-check" aria-hidden="true"></i><div><strong>People stay in control</strong><span>Your team reviews and decides.</span></div></article>
+    <article><i class="uil uil-whatsapp" aria-hidden="true"></i><div><strong>WhatsApp workflows</strong><span>Restaurant orders and optional commerce.</span></div></article>
+    <article><i class="uil uil-window" aria-hidden="true"></i><div><strong>Website assistance</strong><span>Grounded product and policy discovery.</span></div></article>
+    <article><i class="uil uil-shield-check" aria-hidden="true"></i><div><strong>Trusted handoff</strong><span>People and protected backends decide.</span></div></article>
   </div>
 </section>
 
-<section class="how-journey" id="order-journey" aria-labelledby="journey-title">
+<section class="how-journey" id="restaurant-journey" aria-labelledby="journey-title">
   <div class="page-container">
     <header class="journey-heading">
-      <p class="eyebrow">The order journey</p>
-      <h2 id="journey-title">Six simple steps.<br>A smoother day for everyone.</h2>
+      <p class="eyebrow">Restaurant · WhatsApp</p>
+      <h2 id="journey-title">From menu question<br>to accepted order.</h2>
       <p>From the first question to pickup or delivery. The illustrative conversation below shows how each step connects.</p>
     </header>
     <ol class="journey-steps">
@@ -59,6 +59,23 @@
       <i class="uil uil-shield-check" aria-hidden="true"></i>
       <div><h3>Submission is not the same as acceptance.</h3><p>The customer's confirmation sends the order for review. It is accepted only when authorised restaurant staff approve it.</p></div>
     </aside>
+  </div>
+</section>
+
+<section class="store-journey" id="online-store-journey" aria-labelledby="store-journey-title">
+  <div class="page-container store-journey-layout">
+    <div class="store-journey-heading">
+      <p class="eyebrow">Online store · Website or WhatsApp</p>
+      <h2 id="store-journey-title">From product question<br>to controlled checkout.</h2>
+      <p>The shopping conversation is grounded in the connected commerce backend. Checkout and payment state stay with protected store and provider workflows.</p>
+      <a routerLink="/for-online-stores" class="text-link">Explore the online-store solution <span aria-hidden="true">→</span></a>
+    </div>
+    <ol class="store-journey-grid">
+      @for (step of storeSteps; track step.title; let index = $index) {
+        <li><span>0{{ index + 1 }}</span><i [class]="step.icon" aria-hidden="true"></i><div><h3>{{ step.title }}</h3><p>{{ step.description }}</p></div></li>
+      }
+    </ol>
+    <aside class="store-boundary"><i class="uil uil-shield-check" aria-hidden="true"></i><div><h3>Conversation is not payment proof.</h3><p>A redirect or customer message cannot mark an order paid. The commerce backend and payment provider establish verified status.</p></div></aside>
   </div>
 </section>
 
@@ -96,7 +113,7 @@
 
 <section class="how-cta">
   <div class="page-container">
-    <div><h2>Turn conversations into confirmed orders.</h2><p>See how OrderBridge works with your restaurant.</p></div>
+    <div><h2>Turn conversations into trusted commerce journeys.</h2><p>See which OrderBridge solution fits your business.</p></div>
     <a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-primary">Book a demo <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
   </div>
 </section>

@@ -1,6 +1,6 @@
 # OrderBridge AI public website
 
-The public marketing site for OrderBridge AI, a conversational ordering product for restaurants and food businesses in Ghana. It is built with Angular 19, prerendered as a static site, and prepared for Vercel.
+The public marketing site for OrderBridge AI, a Ghana-built AI commerce platform for restaurants and online stores across WhatsApp and the web. It is built with Angular 19, prerendered as a static site, and prepared for Vercel.
 
 ## What is included
 

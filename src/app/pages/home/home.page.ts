@@ -13,29 +13,22 @@ export class HomePage {
   openFaqIndex: number | null = null;
 
   readonly steps = [
-    { number: '01', title: 'Customers order naturally', description: 'They message your restaurant on WhatsApp, just like they do today.' },
-    { number: '02', title: 'OrderBridge adds structure', description: 'Items, quantities and fulfilment details become one clear order.' },
-    { number: '03', title: 'Your team confirms', description: 'Restaurant staff review the request, decide and keep customers updated.' }
+    { number: '01', title: 'Customers ask naturally', description: 'They start on WhatsApp or your website using the channel they already know.' },
+    { number: '02', title: 'OrderBridge uses trusted data', description: 'Approved menus, catalogs, availability and policies shape the answer.' },
+    { number: '03', title: 'The right system confirms', description: 'Restaurant staff or protected commerce systems control the real outcome.' }
   ] as const;
 
-  readonly productHighlights = [
-    'Understands menu requests',
-    'Structures order details',
-    'Supports status updates',
-    'Keeps your team in control'
-  ] as const;
-
-  readonly ownerBenefits = [
-    { title: 'Fewer missed orders', description: 'Keep customer requests complete and easier to review.', icon: 'uil uil-comments' },
-    { title: 'Structured fulfilment', description: 'Manage pickup and delivery details in one place.', icon: 'uil uil-clipboard-notes' },
-    { title: 'Accurate menu information', description: 'Use saved items, prices and availability.', icon: 'uil uil-book-open' },
-    { title: 'Clear status updates', description: 'Keep customers informed from confirmation to fulfilment.', icon: 'uil uil-bell' }
+  readonly businessBenefits = [
+    { title: 'For restaurants', description: 'Turn WhatsApp menu questions into complete orders your team can review and fulfil.', icon: 'uil uil-restaurant', route: '/for-restaurants' },
+    { title: 'For online stores', description: 'Guide product discovery on your website and optional WhatsApp commerce using connected catalog data.', icon: 'uil uil-shopping-bag', route: '/for-online-stores' },
+    { title: 'Across customer channels', description: 'Use the same controlled platform foundation across WhatsApp and website conversations.', icon: 'uil uil-comments', route: '/product' },
+    { title: 'With trusted handoffs', description: 'Keep price, inventory, acceptance and payment authority with people and backend systems.', icon: 'uil uil-shield-check', route: '/trust' }
   ] as const;
 
   readonly trustPoints = [
-    { title: 'Grounded menu data', description: 'Saved restaurant information stays authoritative.', icon: 'uil uil-database' },
-    { title: 'Restaurant authority', description: 'Your staff review and approve operational actions.', icon: 'uil uil-user-check' },
-    { title: 'Clear confirmation', description: 'Customers receive unambiguous order updates.', icon: 'uil uil-check-circle' }
+    { title: 'Grounded business data', description: 'Saved menus, catalogs and policies stay authoritative.', icon: 'uil uil-database' },
+    { title: 'Context-aware access', description: 'Business, channel, role and capabilities shape every tool.', icon: 'uil uil-key-skeleton' },
+    { title: 'Controlled outcomes', description: 'People and protected backends confirm consequential actions.', icon: 'uil uil-check-circle' }
   ] as const;
 
   readonly faqHighlights = FAQ_ITEMS.slice(0, 3);

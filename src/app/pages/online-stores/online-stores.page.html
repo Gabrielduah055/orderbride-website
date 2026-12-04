@@ -1,0 +1,88 @@
+<section class="store-hero">
+  <div class="page-container store-hero-grid">
+    <div class="store-hero-copy reveal">
+      <p class="eyebrow">For online stores</p>
+      <h1>Help shoppers decide.<br><span>Keep store data in control.</span></h1>
+      <p>Guide product discovery on your website and, when enabled, WhatsApp using information from the connected commerce backend.</p>
+      <div class="button-row">
+        <a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-primary">Book a demo <i class="uil uil-arrow-right" aria-hidden="true"></i></a>
+        <a routerLink="/how-it-works" fragment="online-store-journey" class="button button-secondary">See how it works</a>
+      </div>
+    </div>
+
+    <div class="storefront-preview reveal reveal-delay" aria-label="Illustrative website shopping assistant connected to an online store">
+      <div class="preview-browser"><span></span><span></span><span></span><small>kawama.vercel.app</small></div>
+      <div class="preview-page preview-page-kawama">
+        <img class="kawama-storefront-image" src="/kawama-online-store.png" alt="Kawama online store homepage showing kitchenware categories and featured products">
+        <div class="preview-nav"><strong>Your Store</strong><span>Shop&nbsp;&nbsp;&nbsp; New arrivals&nbsp;&nbsp;&nbsp; Support</span></div>
+        <div class="preview-products">
+          <article><i class="uil uil-shopping-bag" aria-hidden="true"></i><span>Everyday tote</span><small>Available</small></article>
+          <article><i class="uil uil-briefcase-alt" aria-hidden="true"></i><span>City carryall</span><small>Available</small></article>
+        </div>
+        <div class="preview-assistant">
+          <div class="assistant-heading"><span>OB</span><div><strong>Shopping assistant</strong><small>Connected to the Kawama catalog</small></div></div>
+          <p class="shopper-question">Which available option is best for daily use under GHS 400?</p>
+          <div class="assistant-response"><strong>I found two matching products.</strong><p>I can compare their saved details or open either product page.</p></div>
+        </div>
+      </div>
+      <p class="preview-caption">Kawama storefront with grounded shopping assistance connected to current store data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="value-strip" aria-label="Online-store capabilities">
+  <div class="page-container value-strip-grid">
+    <article><i class="uil uil-search" aria-hidden="true"></i><div><strong>Grounded discovery</strong><span>Search and comparison use connected catalog data.</span></div></article>
+    <article><i class="uil uil-window" aria-hidden="true"></i><div><strong>Website ready</strong><span>Your backend keeps integration credentials private.</span></div></article>
+    <article><i class="uil uil-shield-check" aria-hidden="true"></i><div><strong>Controlled checkout</strong><span>Backend and payment provider verify the result.</span></div></article>
+  </div>
+</section>
+
+<section class="store-challenges" aria-labelledby="store-challenges-title">
+  <div class="page-container">
+    <header class="store-section-heading"><p class="eyebrow">Why it matters</p><h2 id="store-challenges-title">Helpful conversation without unreliable store facts.</h2><p>Let the assistant guide discovery while your commerce systems remain authoritative.</p></header>
+    <div class="challenge-head" aria-hidden="true"><span>Common challenge</span><span>With OrderBridge</span></div>
+    <dl class="challenge-list">
+      @for (item of challenges; track item.problem) {
+        <div><dt><i class="uil uil-minus" aria-hidden="true"></i>{{ item.problem }}</dt><dd><i class="uil uil-check-circle" aria-hidden="true"></i>{{ item.solution }}</dd></div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="store-capabilities" aria-labelledby="store-capabilities-title">
+  <div class="page-container store-capabilities-grid">
+    <div class="commerce-console" aria-label="Illustrative connected commerce operations">
+      <div class="console-heading"><div><p>Connected commerce</p><strong>Store operations</strong></div><span><i class="uil uil-check-circle" aria-hidden="true"></i> Active</span></div>
+      <div class="console-stats"><div><small>Catalog</small><strong>Connected</strong></div><div><small>Orders</small><strong>Verified</strong></div><div><small>Reviews</small><strong>Enabled</strong></div></div>
+      <div class="console-flow">
+        <div><span><i class="uil uil-window" aria-hidden="true"></i></span><p><strong>Website conversation</strong><small>Product and policy discovery</small></p></div>
+        <i class="uil uil-arrow-down" aria-hidden="true"></i>
+        <div><span><i class="uil uil-server" aria-hidden="true"></i></span><p><strong>Commerce backend</strong><small>Authoritative catalog and checkout</small></p></div>
+        <i class="uil uil-arrow-down" aria-hidden="true"></i>
+        <div><span><i class="uil uil-receipt" aria-hidden="true"></i></span><p><strong>Verified follow-up</strong><small>Receipt and review invitation</small></p></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="eyebrow">Connected commerce</p>
+      <h2 id="store-capabilities-title">Product guidance backed by your commerce stack.</h2>
+      <p>OrderBridge helps customers search, compare and understand products without gaining authority to change prices, inventory or payment status.</p>
+      <ul class="store-benefits">
+        @for (benefit of benefits; track benefit.title) {
+          <li><i [class]="benefit.icon" aria-hidden="true"></i><div><h3>{{ benefit.title }}</h3><p>{{ benefit.description }}</p></div></li>
+        }
+      </ul>
+      <a routerLink="/trust" class="text-link">Explore trust and control <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="store-boundary" aria-labelledby="store-control-title">
+  <div class="page-container store-boundary-grid">
+    <div><p class="eyebrow">A clear boundary</p><h2 id="store-control-title">The assistant helps.<br>Your systems decide.</h2></div>
+    <div><p>Website customer tools read approved catalog, product, availability and policy information. Checkout and payment verification remain with the connected backend and payment provider.</p><a routerLink="/product" class="text-link">Explore the platform <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<section class="store-cta"><div class="page-container store-cta-inner"><div><h2>Ready to add grounded shopping assistance?</h2><p>See how OrderBridge fits your storefront, catalog and customer channels.</p></div><a routerLink="/book-demo" [queryParams]="utm.queryParams()" class="button button-primary">Book a demo <i class="uil uil-arrow-right" aria-hidden="true"></i></a></div></section>
