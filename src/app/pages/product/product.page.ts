@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CUSTOMER_EXPERIENCE, FAQ_ITEMS, RESTAURANT_EXPERIENCE, TRUST_PRINCIPLES } from '@core/constants/site-content.constants';
+import { FAQ_ITEMS } from '@core/constants/site-content.constants';
 import { UtmService } from '@core/services/utm.service';
 
 @Component({
@@ -11,16 +11,31 @@ import { UtmService } from '@core/services/utm.service';
 export class ProductPage {
   readonly utm = inject(UtmService);
   openFaqIndex: number | null = null;
-  readonly customerHighlights = CUSTOMER_EXPERIENCE.slice(0, 5);
-  readonly restaurantHighlights = RESTAURANT_EXPERIENCE.slice(0, 5);
-  readonly trustHighlights = TRUST_PRINCIPLES.slice(0, 4);
   readonly faqHighlights = FAQ_ITEMS.slice(0, 3);
+  readonly customerHighlights = [
+    'Ask naturally in WhatsApp or a website chat',
+    'Receive answers from saved business information',
+    'Compare relevant options before taking the next step',
+    'Get clear order or checkout updates'
+  ] as const;
+  readonly businessHighlights = [
+    'Restaurant menu, order and fulfilment workflows',
+    'Online-store catalog, availability and policy discovery',
+    'Website and optional WhatsApp commerce channels',
+    'Role- and capability-aware access to tools'
+  ] as const;
   readonly lifecycle = [
-    { title: 'Discover', description: 'Customers ask questions and explore the menu in WhatsApp.', icon: 'uil uil-search' },
-    { title: 'Order', description: 'Items and fulfilment details are captured clearly.', icon: 'uil uil-shopping-bag' },
-    { title: 'Confirm', description: 'The restaurant reviews and accepts the request.', icon: 'uil uil-check-circle' },
-    { title: 'Fulfil', description: 'Customers receive useful preparation and delivery updates.', icon: 'uil uil-truck' },
-    { title: 'Follow up', description: 'The conversation can continue after the order.', icon: 'uil uil-heart' }
+    { title: 'Discover', description: 'Customers ask questions and explore menus or products.', icon: 'uil uil-search' },
+    { title: 'Clarify', description: 'OrderBridge uses approved data to narrow the request.', icon: 'uil uil-comments' },
+    { title: 'Act', description: 'A restaurant order is submitted or a shopper moves to checkout.', icon: 'uil uil-shopping-bag' },
+    { title: 'Confirm', description: 'Staff or protected backend workflows establish real status.', icon: 'uil uil-check-circle' },
+    { title: 'Follow up', description: 'Receipts, updates and review invitations continue the journey.', icon: 'uil uil-heart' }
+  ] as const;
+  readonly trustHighlights = [
+    ['Business data is authoritative', 'Menus, catalogs, availability, policies and payment records come from trusted systems.'],
+    ['Permissions match the context', 'Business type, channel, role and enabled capabilities determine available tools.'],
+    ['Conversation is not confirmation', 'Restaurant acceptance and commerce payment status use their own trusted workflows.'],
+    ['Backend results control side effects', 'Receipts, messages and state changes follow structured system results.']
   ] as const;
 
   toggleFaq(index: number): void {

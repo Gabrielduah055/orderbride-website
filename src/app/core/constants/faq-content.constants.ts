@@ -4,12 +4,12 @@ export interface FaqGroup { id: string; title: string; description: string; icon
 export const FAQ_GROUPS: readonly FaqGroup[] = [
   {
     id: 'getting-started', title: 'Getting started', icon: 'uil-rocket',
-    description: 'The basics, before you bring OrderBridge to your restaurant.',
+    description: 'The basics, before you bring OrderBridge to your business.',
     items: [
-      { id: 'what-is-orderbridge', question: 'What is OrderBridge AI?', answer: 'OrderBridge helps food businesses turn WhatsApp conversations into structured orders. Customers ask about the menu and submit their order in chat; your team reviews it and controls acceptance and fulfilment.' },
+      { id: 'what-is-orderbridge', question: 'What is OrderBridge AI?', answer: 'OrderBridge is an AI commerce platform for restaurants and online stores. It connects customer conversations on WhatsApp and websites to approved business data and controlled order or checkout workflows.' },
       { id: 'whatsapp-number', question: 'Do I need a new WhatsApp number?', answer: 'OrderBridge is designed around the number your business already uses for orders. During setup, we review your current WhatsApp arrangement and confirm the connection steps before you go live.' },
-      { id: 'business-types', question: 'Which food businesses is it for?', answer: 'Restaurants, takeaways, cafés, food vendors, chop bars, caterers and food brands that already take orders through conversations. The current pilot focuses on businesses in Ghana.' },
-      { id: 'setup-requirements', question: 'What do I need to get started?', answer: 'Your restaurant details, WhatsApp business number, menu items, prices, customisations and delivery rules. You will also need a team member to help with setup and share feedback during the pilot.' }
+      { id: 'business-types', question: 'Which businesses is it for?', answer: 'OrderBridge currently has two focused solutions: WhatsApp ordering and operations for restaurants, and shopping assistance for online stores across websites and, when enabled, WhatsApp.' },
+      { id: 'setup-requirements', question: 'What do I need to get started?', answer: 'Bring a description of what you sell, where customers message you, and the menu, catalog or commerce system that holds your current business information. We confirm the exact integration fit before setup.' }
     ]
   },
   {
@@ -41,21 +41,32 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
     ]
   },
   {
+    id: 'online-stores', title: 'Online stores', icon: 'uil-shopping-bag',
+    description: 'Website assistance, catalog grounding and controlled checkout.',
+    items: [
+      { id: 'storefront-replacement', question: 'Does OrderBridge replace my online store?', answer: 'No. OrderBridge connects shopping conversations to the storefront and commerce backend you operate. The connected backend remains authoritative for products, availability, policies, checkout and payment records.' },
+      { id: 'website-assistant', question: 'What can the website shopping assistant do?', answer: 'It can help customers browse categories, search products, check availability, compare grounded details and understand configured business policies. Product links use catalog results from the connected backend.' },
+      { id: 'commerce-mutations', question: 'Can the assistant change prices or inventory?', answer: 'No. Website customer tools are read-only against approved catalog and policy operations. Price updates, inventory changes, staff access and payment claims are not available to website shoppers.' },
+      { id: 'store-checkout', question: 'Does the assistant confirm that payment succeeded?', answer: 'No. Checkout and payment status are controlled by the commerce backend and payment provider. A browser redirect or chat message is not proof of payment.' },
+      { id: 'store-whatsapp', question: 'Can online stores also sell through WhatsApp?', answer: 'Yes, when the business enables and configures the WhatsApp commerce capability. That flow can maintain a persistent cart and use authoritative quote, checkout and payment-status operations.' }
+    ]
+  },
+  {
     id: 'privacy', title: 'Privacy and trust', icon: 'uil-shield-check',
     description: 'Understand the controls and where your enquiry goes.',
     items: [
       { id: 'promotions', question: 'Does ordering opt a customer into promotions?', answer: 'An order is not blanket permission for promotional messages. On supported plans, outreach checks customer marketing preferences, consent and opt-out status. Order updates and promotions are different.' },
-      { id: 'website-data', question: 'What happens to information I submit on this website?', answer: 'Pilot application details are sent through FormSubmit so the team can review and respond. Demo bookings use Cal.com. Our website privacy notice explains these enquiry and booking flows; it is not a complete policy for restaurant order data.' },
+      { id: 'website-data', question: 'What happens to information I submit on this website?', answer: 'Pilot application details are sent through FormSubmit so the team can review and respond. Demo bookings use Cal.com. Our website privacy notice explains these enquiry and booking flows; it is not a complete policy for customer conversations or service data.' },
       { id: 'privacy-questions', question: 'Who can I contact about privacy?', answer: 'Use the team contact link below or the contact address in our privacy notice. Tell us which enquiry or service your question concerns, without including customer order data or other sensitive information in the initial message.' }
     ]
   },
   {
-    id: 'pilot', title: 'The restaurant pilot', icon: 'uil-clipboard-notes',
+    id: 'pilot', title: 'Pilot and onboarding', icon: 'uil-clipboard-notes',
     description: 'Setup, support and what happens after you apply.',
     items: [
-      { id: 'pilot-includes', question: 'What is included in the pilot?', answer: 'The guided 14–21 day pilot includes restaurant and menu setup, WhatsApp workflow configuration, staff orientation, live support and a review of what worked and what needs improvement.' },
-      { id: 'pilot-cost', question: 'Is there a fee for the pilot?', answer: 'No fee is charged during the pilot period. We discuss what happens next at the final review. Applying does not automatically enrol your restaurant or commit you to a paid service.' },
-      { id: 'pilot-application', question: 'What happens after I apply?', answer: 'The team reviews your application for operational fit. If there is a fit, we discuss your restaurant, answer questions and agree on timing before setup. Applying does not guarantee a place or immediate activation.' }
+      { id: 'pilot-includes', question: 'What is included in the pilot?', answer: 'The guided process includes workflow discovery, an agreed restaurant or online-store scope, supported channel setup, team orientation, testing support and a review of what worked and what needs improvement.' },
+      { id: 'pilot-cost', question: 'Is there a fee for the pilot?', answer: 'No fee is charged during the agreed pilot period. We discuss what happens next at the final review. Applying does not automatically enrol your business or commit you to a paid service.' },
+      { id: 'pilot-application', question: 'What happens after I apply?', answer: 'The team reviews your application for operational and integration fit. If there is a fit, we discuss your business, answer questions and agree on scope and timing before setup. Applying does not guarantee a place or immediate activation.' }
     ]
   }
 ];

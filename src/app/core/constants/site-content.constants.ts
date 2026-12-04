@@ -5,14 +5,16 @@ export const SITE_TAGLINE = 'Conversations into confirmed orders.';
 
 export const PRIMARY_NAVIGATION: NavigationItem[] = [
   { label: 'Product', route: '/product' },
+  { label: 'Solutions', route: '/solutions' },
   { label: 'How it works', route: '/how-it-works' },
-  { label: 'For restaurants', route: '/for-restaurants' },
   { label: 'Trust', route: '/trust' },
   { label: 'Pilot', route: '/pilot' }
 ];
 
 export const FOOTER_NAVIGATION: NavigationItem[] = [
   ...PRIMARY_NAVIGATION,
+  { label: 'For restaurants', route: '/for-restaurants' },
+  { label: 'For online stores', route: '/for-online-stores' },
   { label: 'Book a demo', route: '/book-demo' },
   { label: 'About', route: '/about' },
   { label: 'FAQ', route: '/faq' },
@@ -48,12 +50,12 @@ export const RESTAURANT_EXPERIENCE = [
 ] as const;
 
 export const TRUST_PRINCIPLES = [
-  ['Restaurant data is authoritative', 'Menu items, prices, availability and delivery rules come from saved restaurant records.'],
-  ['Permissions match the user', 'Customers, managers and owners receive different tools based on trusted identity and role checks.'],
-  ['Submission is not acceptance', 'A customer can submit an order, but authorised restaurant staff still decide whether to accept it.'],
-  ['Sensitive actions are confirmed', 'Changes with operational impact require clear intent and, where needed, a confirmation step.'],
-  ['Backend results control side effects', 'Receipts, messages and order changes follow structured system results, not generated wording.'],
-  ['People stay in control', 'Restaurant staff can reject, correct and resolve orders when circumstances change.']
+  ['Business systems are authoritative', 'Menu, catalog, availability, policy, order and payment facts come from connected records.'],
+  ['Permissions match the context', 'Business type, channel, role and enabled capabilities determine which tools are available.'],
+  ['Conversation is not confirmation', 'Restaurant acceptance and e-commerce payment state come from their own trusted workflows.'],
+  ['Sensitive actions are controlled', 'Operational changes require an authorised person or protected backend result.'],
+  ['Backend results control side effects', 'Receipts, messages and state changes follow structured system results, not generated wording.'],
+  ['People and systems stay in control', 'The assistant supports decisions without becoming the authority over commerce state.']
 ] as const;
 
 export interface TrustFeature {
@@ -65,39 +67,39 @@ export interface TrustFeature {
 
 export const TRUST_FEATURES: readonly TrustFeature[] = [
   {
-    eyebrow: 'Menu-grounded answers',
-    heading: 'Your menu is the source.',
-    body: 'Answers use your saved menu, prices and availability. Keep these records up to date so customers get useful information.',
+    eyebrow: 'Grounded answers',
+    heading: 'Your systems are the source.',
+    body: 'Answers use approved menu, catalog, availability and policy data from the connected business context.',
     bullets: [
-      'Menu items and prices come from restaurant records',
-      'Unclear requests prompt a clarifying question'
+      'Business records and connected systems remain authoritative',
+      'Unknown or ambiguous requests trigger clarification or a safe limit'
     ]
   },
   {
-    eyebrow: 'Transparent totals',
-    heading: 'A clear total before submission.',
-    body: 'Customers review an itemised order before sending it. Your team sees the breakdown when deciding whether to accept.',
+    eyebrow: 'Context-aware tools',
+    heading: 'Only the right tools appear.',
+    body: 'Tool access is resolved from trusted business, channel, role and capability settings—not from what someone asks the AI to do.',
     bullets: [
-      'Items, quantities and prices shown together',
-      'Delivery fees follow your configured rules'
+      'Customers cannot talk their way into staff permissions',
+      'Website conversations receive commerce-safe read capabilities'
     ]
   },
   {
-    eyebrow: 'Restaurant approval',
-    heading: 'Submitted is not accepted.',
-    body: 'A customer submits a request. Authorised restaurant staff review it and decide whether to accept or reject it.',
+    eyebrow: 'Explicit authority',
+    heading: 'The right workflow confirms the result.',
+    body: 'Authorised teams and protected backends establish order, fulfilment, checkout and payment state.',
     bullets: [
-      'Your team makes the acceptance decision',
-      'Customers receive updates as the order progresses'
+      'A customer message is separate from an operational decision',
+      'Generated wording or a redirect is not payment proof'
     ]
   },
   {
-    eyebrow: 'Order records',
-    heading: 'Details that stay connected.',
-    body: 'Order details, status updates and receipts refer to the saved order, giving your team a record to check when questions come up.',
+    eyebrow: 'Structured results',
+    heading: 'Side effects follow saved state.',
+    body: 'Messages, receipts and follow-up use structured backend results and durable records rather than treating generated wording as authority.',
     bullets: [
-      'Status changes recorded as the order progresses',
-      'Receipts generated from saved order details'
+      'Receipts use saved order and business details',
+      'Retries and notifications follow backend state'
     ]
   }
 ] as const;
@@ -110,15 +112,19 @@ export interface TrustRole {
 export const TRUST_ROLES: readonly TrustRole[] = [
   {
     label: 'Customer',
-    description: 'Browse the menu, submit an order and view their own order details, status and receipt.'
+    description: 'Receives business-approved information and can use only the tools enabled for their channel and transaction context.'
   },
   {
-    label: 'Manager',
-    description: 'Review orders, accept or reject requests, update fulfilment and manage menu availability.'
+    label: 'Business team',
+    description: 'Owners, managers and authorised staff receive role-appropriate operational, reporting and communication tools.'
   },
   {
-    label: 'Owner',
-    description: 'Manager tools plus authorised contacts and selected restaurant settings. Reporting and campaign tools depend on the plan.'
+    label: 'Connected systems',
+    description: 'Menus, catalogs, policies, orders, checkout and payment services remain authoritative for business state.'
+  },
+  {
+    label: 'OrderBridge',
+    description: 'Resolves trusted context, exposes approved tools and turns structured results into clear customer communication.'
   }
 ] as const;
 
@@ -130,37 +136,37 @@ export interface TrustFaqItem {
 export const TRUST_FAQ: readonly TrustFaqItem[] = [
   {
     question: 'What information can customers see?',
-    answer: "Customers can browse menu items, prices and availability for the restaurant they are messaging. They can view their own order details and status. They cannot access other customers' orders or any restaurant management information."
+    answer: 'Customers receive only information allowed for their business and channel context. Restaurant customers can access their own order flow; online shoppers can read approved catalog and policy information. Neither can access staff or other-customer records.'
   },
   {
-    question: 'Who can access restaurant order data?',
-    answer: 'Registered owners and managers use restaurant tools according to their assigned role. Customers have access to their own orders, not staff management tools.'
+    question: 'Can a customer gain staff access by asking the assistant?',
+    answer: 'No. Tool exposure and execution use trusted identity, business type, channel, role and capability checks. Wording in a message cannot grant permissions.'
   },
   {
-    question: 'Does submitting an order mean it is accepted?',
-    answer: 'No. Submission sends the order for restaurant review. It is accepted only when authorised staff accept it; the customer then receives confirmation.'
+    question: 'Can the assistant confirm an order or payment on its own?',
+    answer: 'No. Authorised business staff or protected backend and payment workflows establish real operational state. The assistant communicates the structured result.'
   },
   {
-    question: 'What happens when a menu item is out of stock or unclear?',
-    answer: 'If a requested item is unavailable or the request is ambiguous, OrderBridge prompts the customer to clarify or choose an alternative. It does not substitute items or invent options that are not on your menu.'
+    question: 'Can OrderBridge change prices or inventory?',
+    answer: 'Website shopping assistance reads approved commerce data; it does not update prices or inventory. Restaurant data changes and other protected operations remain limited to authorised workflows.'
   },
   {
-    question: 'Can customers see my restaurant\'s location?',
-    answer: 'Customers can see the address and delivery area information your restaurant has configured. You control what location details are saved and shown.'
+    question: 'How does OrderBridge know a commerce payment succeeded?',
+    answer: 'It does not trust chat text or a browser redirect as proof. The connected commerce backend and payment provider establish verified payment status through protected server workflows.'
   }
 ] as const;
 
 export const PILOT_TIMELINE = [
-  ['Set up', 'Prepare your restaurant', 'We configure your menu, delivery rules and team access, then walk staff through the workflow.'],
-  ['Test', 'Use it with real orders', 'Your team tries the WhatsApp workflow in day-to-day service, with support and feedback along the way.'],
+  ['Discover', 'Map your current workflow', 'We review what you sell, where customers message you and which systems or staff control the next step.'],
+  ['Set up', 'Connect the right solution', 'We agree the restaurant or online-store scope, configure the supported channel and prepare your team for testing.'],
   ['Review', 'Decide what comes next', 'Together, we review what worked, identify gaps and discuss next steps before any wider rollout.']
 ] as const;
 
 export const PILOT_ELIGIBILITY = [
-  'Already taking orders through WhatsApp',
-  'Open to testing the product and sharing honest feedback',
-  'Has a consistent menu with set prices',
-  'Based in Ghana'
+  'Runs a restaurant or an online store',
+  'Already sells through WhatsApp, a website or both',
+  'Has structured menu or catalog information',
+  'Is ready to test the product and share honest feedback'
 ] as const;
 
 export interface PilotResponsibilities {
@@ -170,16 +176,16 @@ export interface PilotResponsibilities {
 
 export const PILOT_RESPONSIBILITIES: PilotResponsibilities = {
   youBring: [
-    'Your existing WhatsApp business number for orders',
-    'Your menu items, prices and any customisations',
-    'A team member available to work with us during the pilot',
+    'Your current customer channel and selling workflow',
+    'Menu or catalog information, prices and relevant policies',
+    'A team member available to work with us during setup',
     'Honest feedback on what works and what does not'
   ],
   weSetUp: [
-    'Restaurant and menu configuration',
-    'WhatsApp ordering flow setup',
-    'Staff onboarding and orientation session',
-    'Live support throughout the 14–21 day pilot',
+    'A solution and integration-fit review',
+    'Supported website or WhatsApp workflow configuration',
+    'Team onboarding and orientation session',
+    'Support through the agreed pilot period',
     'Review and refinement session at the end'
   ]
 } as const;
@@ -194,14 +200,16 @@ export const BUSINESS_TYPES = [
 ] as const;
 
 export const FAQ_ITEMS: FaqItem[] = [
-  { question: 'Do customers need to install an app?', answer: 'No. Customers use the restaurant\'s WhatsApp conversation. OrderBridge adds structure behind that familiar experience.' },
-  { question: 'How do menus and prices stay accurate?', answer: 'The backend reads saved restaurant menu items, prices and availability. It recalculates trusted prices and fees instead of treating AI-written amounts as authoritative.' },
-  { question: 'Is customer confirmation the same as restaurant acceptance?', answer: 'No. Customer confirmation submits an order for review. An authorised owner or manager must still accept or reject it before the receipt is issued.' },
+  { question: 'Which businesses can use OrderBridge?', answer: 'OrderBridge currently supports two focused solutions: WhatsApp ordering and operations for restaurants, and shopping assistance for online stores across websites and, when enabled, WhatsApp.' },
+  { question: 'Does OrderBridge replace my website or WhatsApp number?', answer: 'No. OrderBridge connects to the channels and commerce systems your business uses. The exact setup depends on whether you run a restaurant workflow, an online store, or both website and WhatsApp channels.' },
+  { question: 'Can the AI change prices, inventory or payment status?', answer: 'No. Trusted business systems remain authoritative. The assistant can use approved catalog, menu, availability and policy data, while protected backend workflows and authorised people control operational changes and payment state.' },
+  { question: 'Do restaurant customers need to install an app?', answer: 'No. Restaurant customers can use the business\'s existing WhatsApp conversation. OrderBridge adds structure behind that familiar experience.' },
+  { question: 'How do menus and product details stay accurate?', answer: 'OrderBridge reads approved business data such as saved menu items, catalog products, prices, availability and policies. The connected backend remains the source of truth.' },
+  { question: 'Is customer confirmation the same as restaurant acceptance?', answer: 'No. For restaurant orders, customer confirmation submits an order for review. An authorised owner or manager still accepts or rejects it.' },
   { question: 'Does OrderBridge support pickup and delivery?', answer: 'Yes. A restaurant can configure pickup and delivery, including flat fees, zone-based fees or manual delivery-fee confirmation.' },
   { question: 'Can a customer change or cancel an order?', answer: 'A customer can amend or cancel while the order is waiting for restaurant action. After acceptance, cancellation becomes a request for authorised staff to resolve.' },
   { question: 'What can restaurant staff do?', answer: 'Permissions depend on role. Owners and managers can handle supported order operations, while selected sensitive actions remain restricted.' },
   { question: 'When does a customer receive a receipt?', answer: 'The system generates a PDF receipt from saved order and restaurant records after the restaurant accepts the order.' },
   { question: 'How are promotions handled?', answer: 'Campaign features are plan-dependent and use customer marketing preferences, consent and opt-out state to determine eligible recipients.' },
-  { question: 'What is included in the pilot?', answer: 'The 14-21 day pilot covers restaurant and menu setup, WhatsApp workflow configuration, staff onboarding, live support, review and refinement.' },
-  { question: 'Which food businesses can use OrderBridge?', answer: 'The product is designed for restaurants, takeaways, cafés, food vendors, chop bars, healthy food brands and caterers.' }
+  { question: 'What is included in the pilot?', answer: 'A pilot or guided onboarding is shaped around the selected solution. Restaurant pilots cover menu and WhatsApp workflows; online-store onboarding covers catalog, website and commerce integration fit. Scope is agreed before setup.' }
 ];

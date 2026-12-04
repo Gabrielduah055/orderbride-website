@@ -9,7 +9,7 @@ const organizationSchema = {
   name: SITE_CONFIG.name,
   url: SITE_CONFIG.productionUrl,
   logo: `${SITE_CONFIG.productionUrl}/assets/brand/orderbridge-symbol.png`,
-  description: 'A Ghana-first WhatsApp ordering and restaurant operations application.'
+  description: 'A Ghana-built AI commerce platform for customer conversations across WhatsApp and the web.'
 };
 
 const softwareSchema = {
@@ -18,7 +18,7 @@ const softwareSchema = {
   name: SITE_CONFIG.name,
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web and WhatsApp',
-  description: 'OrderBridge AI helps restaurants turn WhatsApp conversations into clear, confirmed orders.'
+  description: 'OrderBridge AI helps restaurants and online stores connect customer conversations to trusted commerce data and workflows.'
 };
 
 const breadcrumb = (name: string, path: string) => ({
@@ -42,8 +42,8 @@ export const routes: Routes = [
       {
         path: '',
         data: seo(
-          'OrderBridge AI - WhatsApp Ordering for Restaurants in Ghana',
-          'OrderBridge AI helps restaurants turn WhatsApp conversations into clear, confirmed orders with menu support, delivery details, updates and receipts.',
+          'OrderBridge AI - AI Commerce for WhatsApp and the Web',
+          'OrderBridge helps restaurants and online stores answer questions, guide discovery and move customer conversations toward trusted orders.',
           '/',
           [organizationSchema, softwareSchema]
         ),
@@ -51,12 +51,17 @@ export const routes: Routes = [
       },
       {
         path: 'product',
-        data: seo('Product - OrderBridge AI', 'See how customer conversations, restaurant decisions and trusted backend actions work together in OrderBridge AI.', '/product', breadcrumb('Product', '/product')),
+        data: seo('Product - OrderBridge AI', 'See how OrderBridge connects conversations to trusted business data, channel-aware assistance and controlled commerce actions.', '/product', breadcrumb('Product', '/product')),
         loadComponent: () => import('@pages/product/product.page').then((m) => m.ProductPage)
       },
       {
+        path: 'solutions',
+        data: seo('Solutions for Restaurants and Online Stores - OrderBridge AI', 'Explore OrderBridge solutions for restaurant WhatsApp ordering and online-store shopping assistance across websites and WhatsApp.', '/solutions', breadcrumb('Solutions', '/solutions')),
+        loadComponent: () => import('@pages/solutions-overview/solutions-overview.page').then((m) => m.SolutionsOverviewPage)
+      },
+      {
         path: 'how-it-works',
-        data: seo('How OrderBridge Works - WhatsApp to Confirmed Order', 'Follow the OrderBridge workflow from menu enquiry and quantity clarification to restaurant acceptance, receipt and feedback.', '/how-it-works', breadcrumb('How it works', '/how-it-works')),
+        data: seo('How OrderBridge Works - WhatsApp and Website Commerce', 'Follow the OrderBridge restaurant WhatsApp journey and online-store path from grounded product discovery to controlled checkout.', '/how-it-works', breadcrumb('How it works', '/how-it-works')),
         loadComponent: () => import('@pages/how-it-works/how-it-works.page').then((m) => m.HowItWorksPage)
       },
       {
@@ -64,32 +69,36 @@ export const routes: Routes = [
         data: seo('OrderBridge for Restaurants and Food Businesses', 'OrderBridge supports restaurants, takeaways, cafés, food vendors, healthy food brands and caterers that sell through WhatsApp.', '/for-restaurants', breadcrumb('For restaurants', '/for-restaurants')),
         loadComponent: () => import('@pages/solutions/solutions.page').then((m) => m.SolutionsPage)
       },
-      { path: 'solutions', redirectTo: 'for-restaurants', pathMatch: 'full' },
+      {
+        path: 'for-online-stores',
+        data: seo('OrderBridge for Online Stores', 'Help shoppers discover products, check availability, understand policies and move toward checkout through grounded website and WhatsApp conversations.', '/for-online-stores', breadcrumb('For online stores', '/for-online-stores')),
+        loadComponent: () => import('@pages/online-stores/online-stores.page').then((m) => m.OnlineStoresPage)
+      },
       {
         path: 'trust',
-        data: seo('Trust and Human Control - OrderBridge AI', 'Learn how restaurant data, role permissions, confirmations, consent and structured backend results keep OrderBridge actions controlled.', '/trust', breadcrumb('Trust', '/trust')),
+        data: seo('Trust and Control - OrderBridge AI', 'Learn how trusted business data, channel permissions, confirmations and backend results keep OrderBridge conversations controlled.', '/trust', breadcrumb('Trust', '/trust')),
         loadComponent: () => import('@pages/trust/trust.page').then((m) => m.TrustPage)
       },
       {
         path: 'about',
-        data: seo('About OrderBridge AI - Built in Ghana', 'OrderBridge AI is built in Ghana to make conversational ordering practical for restaurants and effortless for customers.', '/about', breadcrumb('About', '/about')),
+        data: seo('About OrderBridge AI - Built in Ghana', 'OrderBridge AI is built in Ghana to connect customer conversations to trusted commerce workflows for restaurants and online stores.', '/about', breadcrumb('About', '/about')),
         loadComponent: () => import('@pages/about/about.page').then((m) => m.AboutPage)
       },
       {
         path: 'pilot',
-        data: seo('Restaurant Pilot - OrderBridge AI', 'Apply for a focused 14-21 day OrderBridge restaurant pilot with setup, staff onboarding, live support and workflow refinement.', '/pilot', breadcrumb('Pilot', '/pilot')),
+        data: seo('Pilot and Guided Onboarding - OrderBridge AI', 'Tell us whether you run a restaurant or online store and explore a focused OrderBridge pilot or guided onboarding path.', '/pilot', breadcrumb('Pilot', '/pilot')),
         loadComponent: () => import('@pages/pilot/pilot.page').then((m) => m.PilotPage)
       },
       {
         path: 'book-demo',
-        data: seo('Book an OrderBridge AI Demo', 'Book a practical OrderBridge AI product walkthrough focused on your restaurant and current WhatsApp ordering workflow.', '/book-demo', breadcrumb('Book a demo', '/book-demo')),
+        data: seo('Book an OrderBridge AI Demo', 'Book a practical OrderBridge walkthrough for restaurant WhatsApp ordering or online-store shopping assistance.', '/book-demo', breadcrumb('Book a demo', '/book-demo')),
         loadComponent: () => import('@pages/book-demo/book-demo.page').then((m) => m.BookDemoPage)
       },
       {
         path: 'faq',
         data: seo(
           'Frequently Asked Questions - OrderBridge AI',
-          'Answers about customer setup, restaurant acceptance, delivery, receipts, staff permissions, campaigns and the OrderBridge pilot.',
+          'Answers about restaurant ordering, online-store assistance, website and WhatsApp channels, trusted data, checkout and onboarding.',
           '/faq',
           [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ_GROUPS.flatMap(group => group.items).map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }, breadcrumb('FAQ', '/faq')]
         ),
